@@ -7,7 +7,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
 
 SECRET_KEY = os.getenv("DJANGO_SECRET_KEY", "dev-only-change-me")
-DEBUG = os.getenv("DJANGO_DEBUG", "True").lower() == "true"
+DEBUG = os.getenv("DJANGO_DEBUG", "False").lower() == "true"
 
 ALLOWED_HOSTS = [
     x.strip()
@@ -62,7 +62,8 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "config.wsgi.application"
 
-if os.getenv("DB_ENGINE", "mysql").lower() == "mysql":
+# SQLite is the default database
+if os.getenv("DB_ENGINE", "sqlite").lower() == "mysql":
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.mysql",
@@ -72,9 +73,9 @@ if os.getenv("DB_ENGINE", "mysql").lower() == "mysql":
             "HOST": os.getenv("DB_HOST", "127.0.0.1"),
             "PORT": os.getenv("DB_PORT", "3306"),
             "OPTIONS": {
-    "charset": "utf8mb4",
-    "ssl": {},
-},
+                "charset": "utf8mb4",
+                "ssl": {},
+            },
         }
     }
 else:
@@ -112,12 +113,10 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
-
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173",
     "https://city-hospital-eight.vercel.app",
 ]
-
 
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": [
